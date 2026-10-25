@@ -59,7 +59,7 @@
                             <div class="modal fade" id="editBlogModal{{ $blog->id }}" tabindex="-1"
                                 aria-labelledby="editBlogLabel{{ $blog->id }}" aria-hidden="true">
                                 <div class="modal-dialog">
-                                    <form action="/blog/{{ $blog->id }}" method="POST" class="modal-content">
+                                    <form action="/about/{{ $blog->id }}" method="POST" class="modal-content">
                                         @csrf
                                         @method('PUT')
 
@@ -70,12 +70,14 @@
                                         </div>
                                         <div class="modal-body">
                                             <div class="mb-3">
-                                                <label for="edit-title-{{ $blog->id }}" class="col-form-label">Judul Blog :</label>
+                                                <label for="edit-title-{{ $blog->id }}" class="col-form-label">Judul Blog
+                                                    :</label>
                                                 <input type="text" name="title" id="edit-title-{{ $blog->id }}"
                                                     class="form-control" value="{{ $blog->title }}">
                                             </div>
                                             <div class="mb-3">
-                                                <label for="edit-category-{{ $blog->id }}" class="col-form-label">Category :</label>
+                                                <label for="edit-category-{{ $blog->id }}" class="col-form-label">Category
+                                                    :</label>
                                                 <select name="category_id" id="edit-category-{{ $blog->id }}"
                                                     class="form-select">
                                                     <option value="">Choose...</option>
@@ -87,7 +89,8 @@
                                                 </select>
                                             </div>
                                             <div class="mb-3">
-                                                <label for="edit-body-{{ $blog->id }}" class="col-form-label">Isi Blog :</label>
+                                                <label for="edit-body-{{ $blog->id }}" class="col-form-label">Isi Blog
+                                                    :</label>
                                                 <textarea name="body" id="edit-body-{{ $blog->id }}" class="form-control" rows="10">{{ $blog->body }}</textarea>
                                             </div>
                                         </div>
@@ -109,7 +112,8 @@
                                         @method('DELETE')
 
                                         <div class="modal-header">
-                                            <h1 class="modal-title fs-5" id="deleteBlogLabel{{ $blog->id }}">Hapus Blog?</h1>
+                                            <h1 class="modal-title fs-5" id="deleteBlogLabel{{ $blog->id }}">Hapus Blog?
+                                            </h1>
                                             <button type="button" class="btn-close" data-bs-dismiss="modal"
                                                 aria-label="Close"></button>
                                         </div>
@@ -138,7 +142,7 @@
     @auth
         <div class="modal fade" id="createBlogModal" tabindex="-1" aria-labelledby="createBlogLabel" aria-hidden="true">
             <div class="modal-dialog">
-                <form action="/blog" method="POST" class="modal-content">
+                <form action="/about" method="POST" class="modal-content">
                     @csrf
 
                     <div class="modal-header">
@@ -146,26 +150,40 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
+                        @if ($errors->any())
+                            <div class="alert alert-danger" role="alert">
+                                <ul class="mb-0">
+                                    @foreach ($errors->all() as $error)
+                                        <li>{{ $error }}</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
+
                         <div class="mb-3">
                             <label for="create-title" class="col-form-label">Judul Blog :</label>
                             <input type="text" name="title" id="create-title" class="form-control"
-                                value="{{ old('title') }}" placeholder="Tulis judul Anda di sini...">
+                                value="{{ old('title') }}" placeholder="Tulis judul Anda di sini..." required
+                                maxlength="255">
                         </div>
                         <div class="mb-3">
                             <label for="create-category" class="col-form-label">Category :</label>
-                            <select name="category_id" id="create-category" class="form-select">
-                                <option value="">Choose...</option>
-                                @foreach ($categories ?? [] as $category)
+                            <select name="category_id" id="create-category" class="form-select" required>
+                                <option value="">Pilih kategori...</option>
+                                @foreach ($categories as $category)
                                     <option value="{{ $category->id }}" @selected(old('category_id') == $category->id)>
                                         {{ $category->name }}
                                     </option>
                                 @endforeach
                             </select>
+                            @if ($categories->isEmpty())
+                                <small class="text-danger">Belum ada kategori. Tambahkan kategori terlebih dahulu.</small>
+                            @endif
                         </div>
                         <div class="mb-3">
                             <label for="create-body" class="col-form-label">Isi Blog :</label>
                             <textarea name="body" id="create-body" class="form-control" rows="10"
-                                placeholder="Tulis berita Anda di sini...">{{ old('body') }}</textarea>
+                                placeholder="Tulis berita Anda di sini..." required minlength="20">{{ old('body') }}</textarea>
                         </div>
                     </div>
                     <div class="modal-footer">

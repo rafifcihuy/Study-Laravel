@@ -17,9 +17,10 @@ Route::get('/', function () {
 });
 
 Route::middleware('auth')->group(function () {
-// Route::delete('/blog/{blog}', [BlogController::class, 'destroy']);
-Route::delete('/about/{about}', [AboutController::class, 'destroy']);
-
+    Route::get('/about', [AboutController::class, 'index']);
+    Route::post('/about', [AboutController::class, 'store']);
+    Route::put('/about/{blog}', [AboutController::class, 'update']);
+    Route::delete('/about/{about}', [AboutController::class, 'destroy']);
 });
 
 
@@ -28,13 +29,8 @@ Route::get('/home', function () {
     $user = Auth::user();
     return view('home', compact('judul', 'user'));
 })->middleware('auth');
-Route::get('/about', function () {
-    $user = Auth::user();
-    $blogs = $user->blogs; // Belajar lagi bansggt
-    return view('about', compact('user', 'blogs'));
-})->middleware('auth');
 Route::get('/blog', function () {
-    $blogs = Blog::with(['author', 'category'])->paginate(21);
+    $blogs = Blog::with(['author', 'category'])->latest()->orderByDesc('id')->paginate(21);
     $users = User::get(); // <- INI Eager Loading
     return view('blog', compact('blogs', 'users'));
 })->middleware('auth');
@@ -60,4 +56,3 @@ Route::get('/contact', function () {
     $user = Auth::user();
     return view('contact', compact('user'));
 })->middleware('auth');
-
