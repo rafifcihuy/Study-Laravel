@@ -1,0 +1,21 @@
+.hero-card {
+    overflow: hidden;
+    border-radius: 0.75rem;
+}
+
+.hero-card img {
+    height: 360px;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.card {
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}

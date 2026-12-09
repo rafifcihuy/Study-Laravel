@@ -80,7 +80,6 @@
                                                     :</label>
                                                 <select name="category_id" id="edit-category-{{ $blog->id }}"
                                                     class="form-select">
-                                                    <option value="">Choose...</option>
                                                     @foreach ($categories ?? [] as $category)
                                                         <option value="{{ $category->id }}" @selected($blog->category_id == $category->id)>
                                                             {{ $category->name }}
@@ -144,7 +143,6 @@
             <div class="modal-dialog">
                 <form action="/about" method="POST" class="modal-content">
                     @csrf
-
                     <div class="modal-header">
                         <h1 class="modal-title fs-5" id="createBlogLabel">New Blog</h1>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

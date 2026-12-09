@@ -44,16 +44,13 @@ class AboutController extends Controller
             'body' => 'required|string|min:20',
         ]);
 
-        $baseSlug = Str::slug($validated['title']) ?: 'blog';
-        $slug = $baseSlug;
-        $suffix = 2;
-
-        while (Blog::where('slug', $slug)->exists()) {
-            $slug = $baseSlug . '-' . $suffix++;
-        }
-
-        $validated['slug'] = $slug;
-        Auth::user()->blogs()->create($validated);
+        $blog = blog::create([
+            'title' => $validated['title'],
+            'slug' => Str::slug($validated['title']),
+            'category_id' => $validated['category_id'],
+            'body' => $validated['body'],
+            'author_id' => Auth::id(),
+        ]);
 
         return redirect('/about')->with('success', 'Blog berhasil ditambahkan!');
     }
@@ -87,16 +84,12 @@ class AboutController extends Controller
             'body' => 'required|min:20',
         ]);
 
-        $baseSlug = Str::slug($validated['title']) ?: 'blog';
-        $slug = $baseSlug;
-        $suffix = 2;
-
-        while (Blog::where('slug', $slug)->where('id', '!=', $blog->id)->exists()) {
-            $slug = $baseSlug . '-' . $suffix++;
-        }
-
-        $validated['slug'] = $slug;
-        $blog->update($validated);
+        $blog->update([
+            'title' => $validated['title'],
+            'slug' => Str::slug($validated['title']),
+            'category_id' => $validated['category_id'],
+            'body' => $validated['body'],
+        ]);
 
         return redirect('/about')->with('success', 'Blog berhasil diupdate!');
     }
