@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Blog;
 use App\Models\Category;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -15,6 +16,7 @@ class AboutController extends Controller
      */
     public function index()
     {
+        /** @var User $user */
         $user = Auth::user();
         $blogs = $user->blogs()->with(['author', 'category'])->latest()->get();
 
