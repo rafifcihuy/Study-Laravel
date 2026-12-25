@@ -78,31 +78,33 @@
         </div>
     </section>
 
-    @forelse ($categories as $category)
-        <section class="section category-section">
-            <div class="category-heading">
-                <h2>{{ $category->name }}</h2>
-                <a href="{{ url('/category/' . urlencode($category->name)) }}">Lihat kategori →</a>
-            </div>
-            <div class="article-grid category-articles">
-                @foreach ($category->blogs as $blog)
-                    <article class="article-card">
-                        <div class="card-accent"></div>
-                        <div class="card-body">
-                            <p class="meta">
-                                <strong>{{ $category->name }}</strong>
-                                · {{ $blog->created_at->format('d M Y') }}
-                            </p>
-                            <h3>
-                                <a href="{{ url('/blog/' . $blog->slug) }}">{{ $blog->title }}</a>
-                            </h3>
-                            <p>{{ Str::limit($blog->body, 110) }}</p>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-        </section>
-    @empty
-        <p class="empty">Belum ada artikel berdasarkan kategori.</p>
-    @endforelse
+    <div class="category-grid">
+        @forelse ($categories as $category)
+            <section class="section category-section">
+                <div class="category-heading">
+                    <h2>{{ $category->name }}</h2>
+                    <a href="{{ url('/category/' . urlencode($category->name)) }}">Lihat kategori →</a>
+                </div>
+                <div class="category-articles">
+                    @foreach ($category->blogs as $blog)
+                        <article class="article-card">
+                            <div class="card-accent"></div>
+                            <div class="card-body">
+                                <p class="meta">
+                                    <strong>{{ $category->name }}</strong>
+                                    · {{ $blog->created_at->format('d M Y') }}
+                                </p>
+                                <h3>
+                                    <a href="{{ url('/blog/' . $blog->slug) }}">{{ $blog->title }}</a>
+                                </h3>
+                                <p>{{ Str::limit($blog->body, 110) }}</p>
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+            </section>
+        @empty
+            <p class="empty">Belum ada artikel berdasarkan kategori.</p>
+        @endforelse
+    </div>
 @endsection

@@ -284,16 +284,18 @@ button {
     gap: 18px;
 }
 
-.category-section {
+.category-grid {
     display: grid;
-    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
-    align-items: start;
+}
+
+.category-section {
+    min-width: 0;
+    margin-top: 56px;
 }
 
 .category-heading {
-    position: sticky;
-    top: 170px;
     padding: 20px;
     background: var(--surface);
     border: 1px solid var(--border);
@@ -314,7 +316,10 @@ button {
 }
 
 .category-articles {
+    display: grid;
+    gap: 18px;
     min-width: 0;
+    margin-top: 18px;
 }
 
 .article-card {
@@ -397,12 +402,12 @@ button {
 
     .hero-news,
     .article-grid,
-    .category-section {
+    .category-grid {
         grid-template-columns: 1fr;
     }
 
-    .category-heading {
-        position: static;
+    .category-section {
+        margin-top: 42px;
     }
 
     .featured {
